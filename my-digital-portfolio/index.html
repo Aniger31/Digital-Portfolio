@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio digital personal: proyectos, habilidades, formación y contacto.">
+  <meta name="theme-color" content="#f4f7fa">
+  <title>Mi portafolio | My Digital Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Datos de ejemplo: aquí se encuentra el contenido inicial del portafolio. -->
+  <script src="js/data.js" defer></script>
+  <!-- Lógica de renderizado, navegación, búsqueda y tema. -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#home" aria-label="My Digital Portfolio, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">MP</span>
+        <span class="brand-copy"><strong>My Digital</strong><small>Portfolio</small></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar avatar-small" aria-hidden="true">AN</div>
+        <div><strong id="sidebar-name">Alexandra Navarro</strong><span id="sidebar-role">Desarrolladora web</span></div>
+      </div>
+      <nav class="main-nav" aria-label="Secciones del portafolio">
+        <a class="nav-link active" href="#home" data-nav="home"><span aria-hidden="true">⌂</span> Inicio</a>
+        <a class="nav-link" href="#about" data-nav="about"><span aria-hidden="true">◎</span> Sobre mí</a>
+        <a class="nav-link" href="#skills" data-nav="skills"><span aria-hidden="true">◇</span> Habilidades</a>
+        <a class="nav-link" href="#projects" data-nav="projects"><span aria-hidden="true">▦</span> Proyectos</a>
+        <a class="nav-link" href="#education" data-nav="education"><span aria-hidden="true">▤</span> Formación</a>
+        <a class="nav-link" href="#contact" data-nav="contact"><span aria-hidden="true">✉</span> Contacto</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="availability"><span class="status-dot" aria-hidden="true"></span> Disponible para oportunidades</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">
+          <span aria-hidden="true" id="theme-icon">☾</span><span id="theme-label">Modo oscuro</span>
+        </button>
+        <p class="sidebar-note">Tu talento merece su propio espacio digital.</p>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+          <span class="sr-only">Abrir menú de navegación</span><span aria-hidden="true">☰</span>
+        </button>
+        <span class="topbar-label">PORTAFOLIO PERSONAL</span>
+        <div class="topbar-actions"><a class="topbar-admin" href="admin.html">Editar portafolio <span aria-hidden="true">⚙</span></a><a class="topbar-contact" href="#contact">Hablemos <span aria-hidden="true">↗</span></a></div>
+      </header>
+
+      <main id="main-content">
+        <!-- SECCIÓN: PRESENTACIÓN PRINCIPAL. El contenido se actualiza desde js/data.js. -->
+        <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> HOLA, SOY <span id="hero-first-name">ALEXANDRA</span></p>
+            <h1 id="hero-title">Creo experiencias digitales <span class="text-accent">con propósito.</span></h1>
+            <p class="hero-description" id="hero-intro">Soy desarrolladora web en formación. Me gusta transformar ideas en experiencias digitales útiles, accesibles y bien pensadas.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">Explorar proyectos <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#contact">Contactarme</a>
+            </div>
+            <div class="hero-meta">
+              <span><span class="status-dot" aria-hidden="true"></span> Abierta a nuevas oportunidades</span>
+              <span class="meta-location" id="hero-location">Monterrey, México</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Presentación visual">
+            <!-- Fondo decorativo del panel visual -->
+            <div class="hero-bg-shape" aria-hidden="true"></div>
+            <!-- Tarjeta de identidad -->
+            <div class="hero-card">
+              <div class="hero-card-top">
+                <span>PERFIL</span>
+                <span class="hero-card-badge" aria-hidden="true"><span class="status-dot"></span> Disponible</span>
+              </div>
+              <div class="avatar avatar-large" id="hero-avatar" aria-label="Iniciales de Alexandra Navarro">AN</div>
+              <div class="hero-card-name" id="hero-card-name">Alexandra Navarro</div>
+              <div class="hero-card-role" id="hero-card-role">Desarrolladora web</div>
+              <div class="hero-card-divider" aria-hidden="true"></div>
+              <div class="hero-card-tags"><span>Diseño</span><span>Desarrollo</span><span>Ideas</span></div>
+            </div>
+            <!-- Chips flotantes -->
+            <span class="floating-chip chip-code" aria-hidden="true">&lt;/&gt;</span>
+            <span class="floating-chip chip-star" aria-hidden="true">✦</span>
+            <!-- Stats decorativos -->
+            <div class="hero-stat stat-projects" aria-hidden="true">
+              <strong>4+</strong><span>Proyectos<br>completados</span>
+            </div>
+            <div class="hero-stat stat-skills" aria-hidden="true">
+              <strong>8</strong><span>Tecnologías<br>dominadas</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN: INFORMACIÓN PERSONAL. El contenido se actualiza desde js/data.js. -->
+        <section class="content-section section-wrap" id="about" aria-labelledby="about-title">
+          <div class="section-heading"><div><p class="eyebrow">01 / CONÓCEME</p><h2 id="about-title">Un poco <span class="text-accent">sobre mí.</span></h2></div><span class="section-index">01</span></div>
+          <div class="about-grid">
+            <div class="about-copy"><p id="about-description">Me interesa crear soluciones digitales que combinen funcionalidad, claridad y una buena experiencia para las personas. Disfruto aprender nuevas tecnologías y convertir cada proyecto en una oportunidad para mejorar.</p><p id="about-extra">Actualmente estoy fortaleciendo mis habilidades en desarrollo web, diseño de interfaces y resolución de problemas.</p></div>
+            <div class="about-facts">
+              <div class="fact-card"><span class="fact-icon" aria-hidden="true">⌘</span><div><strong id="fact-focus">Desarrollo web</strong><span>Enfoque actual</span></div></div>
+              <div class="fact-card"><span class="fact-icon" aria-hidden="true">⌖</span><div><strong id="fact-location">Monterrey, México</strong><span>Ubicación</span></div></div>
+              <div class="fact-card"><span class="fact-icon" aria-hidden="true">✳</span><div><strong id="fact-interest">Aprendizaje continuo</strong><span>Lo que me mueve</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN: HABILIDADES Y TECNOLOGÍAS. El contenido se actualiza desde js/data.js. -->
+        <section class="content-section section-wrap" id="skills" aria-labelledby="skills-title">
+          <div class="section-heading"><div><p class="eyebrow">02 / LO QUE HAGO</p><h2 id="skills-title">Habilidades & <span class="text-accent">tecnologías.</span></h2></div><span class="section-index">02</span></div>
+          <p class="section-intro">Herramientas y conocimientos que utilizo para convertir ideas en soluciones.</p>
+          <div class="skills-grid" id="skills-list" aria-label="Lista de habilidades"></div>
+        </section>
+
+        <!-- SECCIÓN: PROYECTOS. El contenido se actualiza desde js/data.js. -->
+        <section class="content-section section-wrap" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading"><div><p class="eyebrow">03 / TRABAJO SELECCIONADO</p><h2 id="projects-title">Proyectos <span class="text-accent">destacados.</span></h2></div><span class="section-index">03</span></div>
+          <div class="projects-toolbar">
+            <p class="section-intro">Una selección de proyectos académicos, personales y profesionales.</p>
+            <label class="search-field"><span class="sr-only">Buscar proyectos</span><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Buscar proyecto..." autocomplete="off"></label>
+          </div>
+          <div class="projects-grid" id="projects-list"></div>
+          <p class="empty-state" id="projects-empty" role="status" aria-live="polite" hidden>No encontramos proyectos con ese término. Prueba con otra búsqueda.</p>
+        </section>
+
+        <!-- SECCIÓN: FORMACIÓN Y CERTIFICACIONES. El contenido se actualiza desde js/data.js. -->
+        <section class="content-section section-wrap" id="education" aria-labelledby="education-title">
+          <div class="section-heading"><div><p class="eyebrow">04 / MI APRENDIZAJE</p><h2>Formación & <span class="text-accent">certificaciones.</span></h2></div><span class="section-index">04</span></div>
+          <div class="education-grid">
+            <div><h3 class="subsection-title">Formación académica</h3><div id="education-list" class="timeline"></div></div>
+            <div><h3 class="subsection-title">Cursos y certificaciones</h3><div id="certifications-list" class="cert-list"></div></div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN: DATOS DE CONTACTO. El contenido se actualiza desde js/data.js. -->
+        <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+          <div class="contact-panel">
+            <div><p class="eyebrow">05 / SIGUIENTE PASO</p><h2 id="contact-title">¿Construimos algo <span class="text-accent">interesante?</span></h2><p>Si tienes una idea, una oportunidad o simplemente quieres conversar, me encantará saber de ti.</p></div>
+            <div class="contact-actions"><a class="button button-primary" id="email-link" href="mailto:hola@ejemplo.com">Escríbeme <span aria-hidden="true">↗</span></a><div id="social-links" class="social-links" aria-label="Redes sociales"></div></div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer section-wrap"><span>© <span id="current-year"></span> <span id="footer-name">Alexandra Navarro</span></span><span>Hecho con intención y curiosidad. <span aria-hidden="true">✳</span></span></footer>
+    </div>
+  </div>
+
+  <!-- Diálogo accesible que muestra información ampliada de cada proyecto. -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><span class="eyebrow">DETALLE DEL PROYECTO</span><button class="icon-button" id="dialog-close" type="button" aria-label="Cerrar detalles del proyecto">×</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editor local de My Digital Portfolio.">
+  <title>Editar portafolio | My Digital Portfolio</title>
+  <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/admin.css">
+  <script src="js/data.js" defer></script><script src="js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#admin-main">Saltar al contenido principal</a>
+  <header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">MP</span><span class="brand-copy"><strong>My Digital</strong><small>Portfolio</small></span></a><a class="button button-secondary" href="index.html">← Ver portafolio</a></header>
+  <main class="admin-main" id="admin-main">
+    <div class="admin-heading"><p class="eyebrow">WORKSHOP EDITION / EDITOR LOCAL</p><h1>Personaliza tu <span class="text-accent">portafolio.</span></h1><p>Administra tu información y revisa los cambios en la página principal. Todo se guarda únicamente en este navegador.</p></div>
+    <div class="admin-notice"><strong>Importante:</strong> este editor es una herramienta educativa local. No tiene inicio de sesión, servidor ni base de datos. Los cambios no se sincronizan con otros dispositivos.</div>
+    <form id="profile-form" class="admin-panel">
+      <div class="admin-panel-heading"><div><p class="eyebrow">01 / INFORMACIÓN</p><h2>Perfil personal</h2></div><button class="button button-primary" type="submit">Guardar perfil</button></div>
+      <div class="admin-fields">
+        <label>Nombre completo<input name="name" required></label><label>Rol o profesión<input name="role" required></label>
+        <label>Nombre para encabezado<input name="firstName"></label><label>Iniciales<input name="initials" maxlength="3"></label>
+        <label>Ubicación<input name="location"></label><label>Correo electrónico<input name="email" type="email"></label>
+        <label>Enfoque actual<input name="focus"></label><label>Interés principal<input name="interest"></label>
+        <label class="field-wide">Presentación breve<textarea name="intro" rows="3"></textarea></label>
+        <label class="field-wide">Sobre mí<textarea name="about" rows="4"></textarea></label>
+        <label class="field-wide">Información adicional<textarea name="aboutExtra" rows="3"></textarea></label>
+      </div>
+    </form>
+    <section class="admin-panel">
+      <div class="admin-panel-heading"><div><p class="eyebrow">02 / PORTAFOLIO</p><h2>Proyectos</h2></div></div>
+      <form id="project-form" class="admin-fields">
+        <input type="hidden" name="id">
+        <label>Nombre del proyecto<input name="name" required></label><label>Categoría<input name="category" required></label>
+        <label>Año<input name="year"></label><label>Iniciales (2 letras)<input name="initials" maxlength="3"></label>
+        <label class="field-wide">Descripción<textarea name="description" rows="2" required></textarea></label>
+        <label>Objetivo<textarea name="objective" rows="3"></textarea></label><label>Proceso<textarea name="process" rows="3"></textarea></label>
+        <label class="field-wide">Tecnologías (separadas por coma)<input name="technologies" placeholder="HTML, CSS, JavaScript"></label>
+        <label>Enlace del proyecto<input name="url" type="url" placeholder="https://..."></label><label>Repositorio<input name="repository" type="url" placeholder="https://..."></label>
+        <label>Color 1<input name="colorA" type="color" value="#d9eaf5"></label><label>Color 2<input name="colorB" type="color" value="#a8c9df"></label>
+        <div class="field-wide admin-form-actions"><button class="button button-primary" type="submit" id="project-save">Agregar proyecto</button><button class="button button-secondary" type="button" id="project-cancel" hidden>Cancelar edición</button></div>
+      </form>
+      <div id="project-admin-list" class="admin-list" aria-live="polite"></div>
+    </section>
+    <section class="admin-panel">
+      <div class="admin-panel-heading"><div><p class="eyebrow">03 / APARIENCIA</p><h2>Colores y tipografía</h2></div><button class="button button-primary" id="appearance-save" type="button">Guardar apariencia</button></div>
+      <div class="admin-fields">
+        <label>Color de acento<input id="accent-color" type="color" value="#3478a8"></label>
+        <label>Color de acento oscuro<input id="accent-strong" type="color" value="#245c83"></label>
+        <label>Tipografía de títulos<select id="font-choice"><option>Space Grotesk</option><option>DM Sans</option><option>Arial</option><option>Georgia</option></select></label>
+      </div>
+      <p class="admin-help">La tipografía de texto general conserva la configuración base. Para agregar fuentes externas, revisa la guía de estilos.</p>
+    </section>
+    <section class="admin-panel">
+      <div class="admin-panel-heading"><div><p class="eyebrow">04 / CONTENIDO</p><h2>Mostrar u ocultar secciones</h2></div><button class="button button-primary" id="visibility-save" type="button">Guardar secciones</button></div>
+      <div class="visibility-options">
+        <label><input type="checkbox" data-section="about" checked> Sobre mí</label><label><input type="checkbox" data-section="skills" checked> Habilidades</label>
+        <label><input type="checkbox" data-section="projects" checked> Proyectos</label><label><input type="checkbox" data-section="education" checked> Formación</label><label><input type="checkbox" data-section="contact" checked> Contacto</label>
+      </div>
+    </section>
+    <section class="admin-panel admin-advanced">
+      <div class="admin-panel-heading"><div><p class="eyebrow">05 / RETO AVANZADO</p><h2>Otros contenidos</h2></div></div>
+      <p>Para practicar estructuras de datos, puedes editar habilidades, formación, certificaciones y redes sociales directamente en <code>js/data.js</code>. Si ya guardaste cambios desde este editor, primero usa “Restaurar datos de ejemplo” (esto elimina los cambios guardados localmente) y después modifica el archivo y recarga la página.</p>
+      <div class="admin-form-actions"><button class="button button-secondary" id="reset-data" type="button">Restaurar datos de ejemplo</button><a class="button button-secondary" href="docs/WORKSHOP_GUIDE.md">Abrir guía del taller</a></div>
+    </section>
+    <p class="admin-footer">My Digital Portfolio · Workshop Edition · Tu talento merece su propio espacio digital.</p>
+  </main>
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body></html>
